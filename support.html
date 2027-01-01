@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support Â· Spekwert</title>
+<meta name="description" content="Help with reminders, clips, journal entries and monthly recaps in Spekwert.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' stroke='%23eee3ce' stroke-width='7' stroke-dasharray='1.4 1.48'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#faf5eb;--soft:#bbb8b2;--line:#2c2a29;--serif:"Times New Roman",Times,serif;font:100%/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:#000;color:var(--paper);scroll-behavior:smooth}
+body,h1,h2,p,figure{margin:0}
+body{overflow-x:hidden}
+a,button{color:inherit;font:inherit;font-size:.96rem;text-decoration:none;cursor:pointer}
+button{background:none;padding:0;border:0}
+a:hover,button:hover{color:#fff}
+:focus-visible{outline:3px solid #9edfff;outline-offset:5px}
+::selection{color:white;background:#512e72}
+.wrap{width:min(87%,1260px);margin-inline:auto}
+header,footer,nav,.actions,.brand,.pill,.play,.choices,.watch{display:flex;align-items:center}
+header,footer{justify-content:space-between;position:relative;z-index:2}
+header{height:98px}
+.brand{gap:.36em;font:2.1rem var(--serif);letter-spacing:-.046em}
+.brand svg{width:.89em;height:.89em}
+nav{gap:clamp(1.2rem,3.4vw,3.4rem);color:#d6d3ce}
+h1,h2{font:normal clamp(5rem,9.8vw,10rem)/.89 var(--serif);letter-spacing:-.063em;text-wrap:balance}
+h2{font-size:clamp(3.8rem,6.5vw,6.9rem);line-height:.98}
+em{font-weight:400}
+p{font-size:clamp(1.06rem,1.42vw,1.28rem);color:var(--soft);max-width:40ch;text-wrap:pretty;line-height:1.58}
+.hero,.chapter{display:grid;grid-template-columns:1fr 1fr;align-items:center;position:relative}
+.hero{min-height:clamp(630px,calc(94svh - 98px),1000px);padding-block:60px 106px}
+.hero article{position:relative;z-index:1}
+.hero p{margin:2rem 0;max-width:36ch}
+.hero .art{position:absolute;width:min(59vw,920px);right:-6vw;top:50%;transform:translateY(-54%);margin:0}
+.art video{width:100%;display:block;mask-image:radial-gradient(ellipse,black 57%,transparent 71%)}
+.pause{position:absolute;right:0;bottom:30px;color:var(--soft);border:1px solid #ffffff45;border-radius:50%;width:44px;height:44px;display:grid;place-items:center}
+.pause:after{content:'';height:12px;border-inline:2px solid;width:4px}
+.pause.paused:after,.play:before,.watch:before{content:'';display:inline-block;width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
+.actions{gap:1.65rem;flex-wrap:wrap}
+.pill,.watch{min-height:52px;justify-content:center;background:var(--paper);color:#121110;font-weight:550;border-radius:100px;padding:0 1.5rem;letter-spacing:-.02em;transition:transform .25s}
+.pill:hover,.watch:hover{background:#fff;color:black;transform:translateY(-2px)}
+.play,.watch{gap:.75em}
+.play{min-height:44px}
+.chapter{border-top:1px solid var(--line);gap:6%;padding:clamp(72px,9vw,150px) 0}
+.chapter p{margin:1.7rem 0}
+.chapter article{padding-right:4%}
+.chapter figure{display:grid;place-items:center}
+.phone{width:min(75%,327px);border:1px solid #464545;outline:5px solid #161616;border-radius:14% / 6.5%;display:block;box-shadow:0 0 100px 4px #41282442}
+.choices{width:fit-content;max-width:100%;border-radius:50px;background:#171616;border:1px solid var(--line);padding:4px}
+.choices button{border-radius:30px;color:var(--soft);padding:.66em 1.25em;min-height:44px}
+.choices [aria-pressed=true]{color:#fff;background:#3b3939}
+.label{font:normal .86rem/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#c8bdb3;margin-bottom:1.6rem}
+.quote{text-align:center;padding:clamp(100px,12vw,194px) 7%;border-block:1px solid var(--line);background:radial-gradient(ellipse at 48% 103%,#34170f77,transparent 57%),radial-gradient(ellipse at 70% 90%,#130c315c,transparent 60%)}
+.quote h2{max-width:17ch;margin:auto;font-size:clamp(3rem,6vw,6.7rem)}
+.quote p{margin:2rem auto 0;max-width:46ch}
+.recap{border:0}
+.recap img{display:block;width:min(80%,340px);border-radius:15px;box-shadow:0 0 0 1px #323132,0 22px 80px #381d2744}
+footer{padding:38px 0 50px;border-top:1px solid var(--line);flex-wrap:wrap;gap:20px}
+footer .brand{font-size:1.8rem}
+footer span{color:var(--soft);font-size:.92rem}
+dialog{padding:0;border:none;border-radius:18px;background:black;max-height:94dvh;max-width:min(94vw,490px);overflow:hidden}
+dialog::backdrop{background:rgba(12,10,10,.8);backdrop-filter:blur(20px)}
+dialog video{display:block;max-height:92dvh;width:100%;aspect-ratio:9/16}
+dialog button{position:absolute;right:14px;top:14px;background:#111a;border:1px solid #ffffff50;width:44px;height:44px;border-radius:50%;font-size:1.65rem;z-index:2}
+.page{max-width:756px;padding:6rem 0 8rem}
+.page h1{font-size:clamp(4rem,9vw,7.3rem);margin-bottom:3rem}
+.page h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.035em;margin:2.75rem 0 1rem}
+.page p{max-width:67ch;margin-bottom:1rem}
+.page a{text-decoration:underline;text-underline-offset:.3em;color:var(--paper);font-size:inherit}
+@media(max-width:780px){
+header{height:78px}
+.brand{font-size:1.7rem}
+nav{gap:1.1rem}
+nav a{font-size:.9rem}
+header nav a:nth-child(2){display:none}
+.hero,.chapter{grid-template-columns:100%;gap:0}
+.hero{padding:0 0 72px;text-align:center;min-height:0}
+.hero .art{position:relative;width:min(100vw,47svh);inset:auto;transform:none;margin:-3% auto -1%;justify-self:center;grid-row:1}
+.hero article{grid-row:2}
+.hero p{margin:1.5rem auto}
+.pause{bottom:auto;top:23px;right:-1%;width:38px;height:38px}
+.actions{justify-content:center;gap:1.35rem}
+h1{font-size:clamp(4.2rem,16vw,6.7rem)}
+h2{font-size:clamp(3.5rem,11vw,5.3rem)}
+.chapter{row-gap:58px;text-align:center}
+.chapter article{grid-row:1;padding:0}
+.chapter p{margin-inline:auto}
+.choices,.watch{margin-inline:auto}
+footer{justify-content:center;flex-direction:column}
+.page{padding-block:4rem}
+}
+@media(max-width:410px){.actions{gap:.85rem}.pill{padding:0 1rem}.play,.pill{font-size:.9rem}header nav{gap:.8rem}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap"><a class="brand" href="./"><svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><path transform="rotate(0.00 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(13.85 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(27.69 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(41.54 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(55.38 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(69.23 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(83.08 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(96.92 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(110.77 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(124.62 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(138.46 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(152.31 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(166.15 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(180.00 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(193.85 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(207.69 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(221.54 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(235.38 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(249.23 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(263.08 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(276.92 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(290.77 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(304.62 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(318.46 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(332.31 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(346.15 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/></svg>Spekwert</a>
+<nav aria-label="Main"><a href="./#journal">Journal</a><a href="./#recaps">Recaps</a><a href="support.html">Support</a></nav></header>
+<main class="wrap page">
+<h1>Journal <em>help</em></h1>
+<h2>How do I log today?</h2>
+<p>Tap Log today, choose an emoji and tap Save. You can add a few words, a photo or a short video before saving. Open a saved day and tap Edit to change it.</p>
+<h2>Where are my photos?</h2>
+<p>Spekwert shows photos and videos taken on the day youâ€™re reflecting on. If somethingâ€™s missing, check that its date is right in Photos. In iPhone Settings, open Apps, then Spekwert and review Photos access. With limited access you may need to select more items.</p>
+<p>Choose a longer video and move the selection to the part you want to keep. Your clip can last up to three seconds. Tap the speaker to hear it.</p>
+<h2>How do I get a reminder?</h2>
+<p>Choose a time in Spekwert settings. If a reminder doesnâ€™t appear, check that notifications are allowed for Spekwert and that a Focus mode isnâ€™t silencing them.</p>
+<h2>How do I look back?</h2>
+<p>Switch between emojis and photos at the bottom of the journal. Spread two fingers apart for a closer look. Pinch them together to see more days.</p>
+<p>Tap the month above your journal to open its recap. A poster needs at least three entries. Tap the quote control to choose a line from a written entry. A film needs at least one photo or video.</p>
+<h2>How do I delete an entry?</h2>
+<p>Open the day, tap the bin and confirm. The original photo or video stays in Photos.</p>
+<h2>Still need help?</h2>
+<p>Email <a href="mailto:hello@timgreen.design">hello@timgreen.design</a> for support. If youâ€™re testing the app, you can also send feedback through TestFlight. Include your iOS version and what you were trying to do. Please leave private journal entries out of any screenshots.</p>
+</main>
+<footer class="wrap"><a class="brand" href="./"><svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><path transform="rotate(0.00 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(13.85 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(27.69 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(41.54 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(55.38 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(69.23 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(83.08 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(96.92 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(110.77 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(124.62 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(138.46 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(152.31 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(166.15 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(180.00 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(193.85 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(207.69 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(221.54 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(235.38 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(249.23 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(263.08 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(276.92 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(290.77 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(304.62 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(318.46 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(332.31 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/><path transform="rotate(346.15 16 16)" d="M15.1 8 16 0 16.9 8 16 10Z"/></svg>Spekwert</a><span>For iPhone Â· iOS 26 or later</span>
+<nav aria-label="Footer"><a href="privacy.html">Privacy</a><a href="support.html">Support</a></nav></footer>
+</body>
+</html>
